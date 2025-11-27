@@ -28,6 +28,10 @@
       "type": "Article Type",
       "loading": "Loading articles...",
       "no_articles": "No articles found"
+    },
+    "new": {
+      "title": "New Article",
+      "add":"Add"
     }
   },
   "login": {

@@ -1,4 +1,20 @@
-<h1>{{ "articles.list.title" | translate }}</h1>
+<mat-grid-list cols="12" rowHeight="2:1">
+    <mat-grid-tile [colspan]="2">
+        <h1>{{ "articles.list.title" | translate }}</h1>
+    </mat-grid-tile>
+    <mat-grid-tile [colspan]="8"></mat-grid-tile>
+    <mat-grid-tile [colspan]="2" >
+        @if(canAdd()){
+        <button mat-stroked-button 
+                color="secondary"
+                (click)="openNewArticleModal()">
+            {{"articles.new.title"| translate }}
+        </button>
+        }
+    </mat-grid-tile>
+</mat-grid-list>
+
+
 <div *ngIf="loading">{{ "articles.list.loading" | translate }}</div>
 <div *ngIf="error" class="error">{{ error }}</div>
 

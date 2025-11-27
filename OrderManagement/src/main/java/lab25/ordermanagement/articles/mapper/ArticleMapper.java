@@ -1,5 +1,6 @@
 package lab25.ordermanagement.articles.mapper;
 
+import lab25.ordermanagement.articles.dto.ArticleCreateDTO;
 import lab25.ordermanagement.articles.dto.ArticleDTO;
 import lab25.ordermanagement.articles.dto.ArticleUpdateDTO;
 import lab25.ordermanagement.articles.models.ArticleEntity;
@@ -16,4 +17,6 @@ public interface ArticleMapper {
     ArticleDTO toDTO(ArticleEntity entity);
 
     ArticleEntity updateFromDTO(ArticleUpdateDTO dto, @MappingTarget ArticleEntity entity);
+
+    ArticleEntity toEntity(ArticleCreateDTO dto);
 }

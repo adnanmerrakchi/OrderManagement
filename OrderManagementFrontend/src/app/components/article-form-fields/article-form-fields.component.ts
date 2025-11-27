@@ -24,4 +24,5 @@ export class ArticleFormFieldsComponent {
   @Input({ required: true }) form!: FormGroup;
   @Input({ required: true }) types: string[] = [];
   @Input() error: string | undefined;
+  @Input() isEditMode: boolean = false;
 }

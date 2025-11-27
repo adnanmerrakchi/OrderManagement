@@ -16,10 +16,11 @@
         </mat-select>
     </mat-form-field>
 
+    @if (!isEditMode) {  
     <mat-form-field appearance="fill" class="full">
         <mat-label>{{ 'articles.details.description' | translate }}</mat-label>
         <textarea matInput rows="4" formControlName="description"></textarea>
     </mat-form-field>
-
+    }
     <div *ngIf="error" class="error">{{ error | translate }}</div>
 </div>

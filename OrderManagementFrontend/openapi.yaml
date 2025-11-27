@@ -6,6 +6,61 @@ servers:
 - url: http://localhost:8092/ordermanagement/api
   description: Generated server url
 paths:
+  /articles:
+    get:
+      tags:
+      - article-controller
+      operationId: listArticles
+      parameters:
+      - name: page
+        in: query
+        description: Zero-based page index (0..N)
+        required: false
+        schema:
+          type: integer
+          default: 0
+          minimum: 0
+      - name: size
+        in: query
+        description: The size of the page to be returned
+        required: false
+        schema:
+          type: integer
+          default: 20
+          minimum: 1
+      - name: sort
+        in: query
+        description: "Sorting criteria in the format: property,(asc|desc). Default\
+          \ sort order is ascending. Multiple sort criteria are supported."
+        required: false
+        schema:
+          type: array
+          items:
+            type: string
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PageArticleDTO"
+    post:
+      tags:
+      - article-controller
+      operationId: createArticle
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ArticleCreateDTO"
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ArticleDTO"
   /articles/{articleId}:
     get:
       tags:
@@ -49,47 +104,9 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/ArticleDTO"
-  /articles:
-    get:
-      tags:
-      - article-controller
-      operationId: listArticles
-      parameters:
-      - name: page
-        in: query
-        description: Zero-based page index (0..N)
-        required: false
-        schema:
-          type: integer
-          default: 0
-          minimum: 0
-      - name: size
-        in: query
-        description: The size of the page to be returned
-        required: false
-        schema:
-          type: integer
-          default: 20
-          minimum: 1
-      - name: sort
-        in: query
-        description: "Sorting criteria in the format: property,(asc|desc). Default\
-          \ sort order is ascending. Multiple sort criteria are supported."
-        required: false
-        schema:
-          type: array
-          items:
-            type: string
-      responses:
-        "200":
-          description: OK
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/PageArticleDTO"
 components:
   schemas:
-    ArticleUpdateDTO:
+    ArticleCreateDTO:
       type: object
       properties:
         type:
@@ -101,13 +118,25 @@ components:
           type: string
         articleNumber:
           type: string
-        description:
-          type: string
     ArticleDTO:
       type: object
       properties:
         id:
           type: string
+        type:
+          type: string
+          enum:
+          - PHYSICAL_PRODUCT
+          - DIGITAL_PRODUCT
+        name:
+          type: string
+        articleNumber:
+          type: string
+        description:
+          type: string
+    ArticleUpdateDTO:
+      type: object
+      properties:
         type:
           type: string
           enum:
